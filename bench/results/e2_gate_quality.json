@@ -1,0 +1,363 @@
+{
+  "experiment": "E2 gate quality",
+  "generated_at": "2026-12-19T11:34:16+00:00",
+  "tokenizer": "tiktoken:o200k_base",
+  "corpus": "bench/corpus/issues.json",
+  "corpus_issues": 16,
+  "note": "No model was called. Counts are measured on prompt strings built by quotagate/loop.py.",
+  "labelled_by": "author, reading each issue body; every label carries a verbatim quote in bench/corpus/labels.json",
+  "producers": "deterministic stand-ins (quotagate/extract.py), not models",
+  "verifier": "all_of(shape,quote_exists,quote_supports,no_placeholder,unstated_is_true,coverage)",
+  "gate_order": [
+    "cheap",
+    "careful"
+  ],
+  "summary": {
+    "items": 16,
+    "fields": 32,
+    "cheap_item_accuracy": 0.781,
+    "gate_item_accuracy": 0.938,
+    "cheap_wrong_items": 6,
+    "gate_wrong_items": 1,
+    "cheap_wrong_caught_by_verifier": 6,
+    "false_alarms_on_correct_items": 0,
+    "escalated": 5,
+    "refused": 1,
+    "accepted_wrong": 0
+  },
+  "per_item": [
+    {
+      "issue": 116550,
+      "label": {
+        "plan": "max",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "max",
+        "limit": "weekly"
+      },
+      "cheap_fields_correct": 1,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "escalated",
+      "gate_tier": "careful",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "max",
+        "limit": "both"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 116200,
+      "label": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 116946,
+      "label": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 118503,
+      "label": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 117010,
+      "label": {
+        "plan": "unstated",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 1,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "escalated",
+      "gate_tier": "careful",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "both"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 116377,
+      "label": {
+        "plan": "pro",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 1,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "escalated",
+      "gate_tier": "careful",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "pro",
+        "limit": "both"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 118044,
+      "label": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "cheap": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 117838,
+      "label": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "five_hour"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 116930,
+      "label": {
+        "plan": "team",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "team",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 1,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "refused",
+      "gate_tier": "careful",
+      "gate_reason": "unstated.but_source_states_it: Environment: Claude Code desktop app (Code tab), Team plan, Opus 5.5, 13 Dec 2026.",
+      "gate_output": null,
+      "gate_fields_correct": 0
+    },
+    {
+      "issue": 118501,
+      "label": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "weekly"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 118259,
+      "label": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "cheap": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "pro",
+        "limit": "five_hour"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 114796,
+      "label": {
+        "plan": "max",
+        "limit": "five_hour"
+      },
+      "cheap": {
+        "plan": "max",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "max",
+        "limit": "five_hour"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 116963,
+      "label": {
+        "plan": "pro",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "pro",
+        "limit": "weekly"
+      },
+      "cheap_fields_correct": 1,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "escalated",
+      "gate_tier": "careful",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "pro",
+        "limit": "both"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 118495,
+      "label": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "cheap": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "unstated"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 118405,
+      "label": {
+        "plan": "unstated",
+        "limit": "both"
+      },
+      "cheap": {
+        "plan": "other",
+        "limit": "five_hour"
+      },
+      "cheap_fields_correct": 0,
+      "cheap_verdict": "coverage.missing_limit",
+      "gate_status": "escalated",
+      "gate_tier": "careful",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "unstated",
+        "limit": "both"
+      },
+      "gate_fields_correct": 2
+    },
+    {
+      "issue": 117174,
+      "label": {
+        "plan": "other",
+        "limit": "weekly"
+      },
+      "cheap": {
+        "plan": "other",
+        "limit": "weekly"
+      },
+      "cheap_fields_correct": 2,
+      "cheap_verdict": "ok",
+      "gate_status": "accepted",
+      "gate_tier": "cheap",
+      "gate_reason": "ok",
+      "gate_output": {
+        "plan": "other",
+        "limit": "weekly"
+      },
+      "gate_fields_correct": 2
+    }
+  ]
+}

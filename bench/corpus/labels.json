@@ -1,0 +1,124 @@
+{
+  "rules": [
+    "plan = the plan the reporter says they are on, normalised to pro / max / team / other / unstated. 'other' covers a plan name that is neither Pro, Max nor Team (for example Ultra).",
+    "limit = the limit or limits the reporter complains about: five_hour, weekly, both, or unstated when they name neither.",
+    "A limit that appears only as context (a percentage the reporter is not complaining about) does not count.",
+    "Every label carries a verbatim quote from the issue body so the label can be checked against the text rather than trusted."
+  ],
+  "labelled_by": "author, reading each issue body",
+  "labelled_at": "2026-12-19",
+  "labels": {
+    "116550": {
+      "plan": "max",
+      "limit": "both",
+      "plan_evidence": "I am currently paying for two separate $200/month Claude subscriptions",
+      "limit_evidence": "Incorrect calculation of five-hour and weekly usage limits.",
+      "note": "weekly is the main complaint, five-hour is named in the same request"
+    },
+    "116200": {
+      "plan": "unstated",
+      "limit": "unstated",
+      "plan_evidence": "",
+      "limit_evidence": "",
+      "note": "asks whether limits changed; names no plan and no specific limit"
+    },
+    "116946": {
+      "plan": "unstated",
+      "limit": "five_hour",
+      "plan_evidence": "",
+      "limit_evidence": "My 5-hour limit reset at 3:50 PM PST",
+      "note": ""
+    },
+    "118503": {
+      "plan": "unstated",
+      "limit": "weekly",
+      "plan_evidence": "",
+      "limit_evidence": "My weekly all-models limit did not reset",
+      "note": ""
+    },
+    "117010": {
+      "plan": "unstated",
+      "limit": "both",
+      "plan_evidence": "",
+      "limit_evidence": "the 5-hour limit was hit three times and then the weekly limit",
+      "note": ""
+    },
+    "116377": {
+      "plan": "pro",
+      "limit": "both",
+      "plan_evidence": "- Subscription: Claude Pro",
+      "limit_evidence": "Five-hour usage: 100%",
+      "note": "weekly usage is also reported, at 57%"
+    },
+    "118044": {
+      "plan": "pro",
+      "limit": "five_hour",
+      "plan_evidence": "* Plan: Pro (extra usage / usage credits disabled)",
+      "limit_evidence": "My 5 hour usage limit is being consumed while I am not using Claude at all.",
+      "note": "weekly is mentioned once as context (19% used), not as the complaint"
+    },
+    "117838": {
+      "plan": "unstated",
+      "limit": "five_hour",
+      "plan_evidence": "",
+      "limit_evidence": "5hour limit is spend immediately",
+      "note": ""
+    },
+    "116930": {
+      "plan": "team",
+      "limit": "both",
+      "plan_evidence": "Environment: Claude Code desktop app (Code tab), Team plan",
+      "limit_evidence": "The workflow used up the 5-hour limit within minutes.",
+      "note": "weekly went from 3% to 49% in the same report"
+    },
+    "118501": {
+      "plan": "unstated",
+      "limit": "weekly",
+      "plan_evidence": "",
+      "limit_evidence": "why is my weekly usage limit suddenly showing as 100% used",
+      "note": ""
+    },
+    "118259": {
+      "plan": "pro",
+      "limit": "five_hour",
+      "plan_evidence": "On the **Pro** plan, my 5-hour limit went from a fresh window to 100%",
+      "limit_evidence": "On the **Pro** plan, my 5-hour limit went from a fresh window to 100%",
+      "note": ""
+    },
+    "114796": {
+      "plan": "max",
+      "limit": "five_hour",
+      "plan_evidence": "I am experiencing significantly increased usage consumption on my Claude Max subscription",
+      "limit_evidence": "a single prompt exhausted my entire five-hour usage allowance within 17 minutes",
+      "note": "weekly is reported at 15% and is not the complaint"
+    },
+    "116963": {
+      "plan": "pro",
+      "limit": "both",
+      "plan_evidence": "Product: Claude Duet (Pro plan)",
+      "limit_evidence": "Weekly limit (all models): 91%",
+      "note": "both limits are shown rising"
+    },
+    "118495": {
+      "plan": "unstated",
+      "limit": "unstated",
+      "plan_evidence": "",
+      "limit_evidence": "",
+      "note": "feature request about fallback behaviour; names no plan and no specific limit"
+    },
+    "118405": {
+      "plan": "unstated",
+      "limit": "both",
+      "plan_evidence": "",
+      "limit_evidence": "Currently Claude Code enforces two hard usage caps",
+      "note": "feature request that proposes changes to both limits"
+    },
+    "117174": {
+      "plan": "other",
+      "limit": "weekly",
+      "plan_evidence": "- Plan: Ultra",
+      "limit_evidence": "the one-time credit no longer moves",
+      "note": "Ultra is not Pro, Max or Team, so it is normalised to other"
+    }
+  }
+}

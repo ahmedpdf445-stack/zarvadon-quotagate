@@ -1,0 +1,295 @@
+{
+  "experiment": "E1 loop cost",
+  "generated_at": "2026-12-19T11:34:16+00:00",
+  "tokenizer": "tiktoken:o200k_base",
+  "corpus": "bench/corpus/issues.json",
+  "corpus_issues": 16,
+  "note": "No model was called. Counts are measured on prompt strings built by quotagate/loop.py.",
+  "source_text_tokens": 8507,
+  "replay_multiplier_naive": 9.41,
+  "verdicts_identical_across_strategies": true,
+  "evidence_retained_in_every_prompt": true,
+  "rows": [
+    {
+      "strategy": "naive",
+      "calls": 16,
+      "input_tokens": 80073,
+      "output_tokens": 176,
+      "peak_prompt_tokens": 9011,
+      "quota_units": 80953.0,
+      "evidence_retained": true,
+      "turns": [
+        {
+          "item": "116550",
+          "input": 974,
+          "output": 9
+        },
+        {
+          "item": "116200",
+          "input": 1262,
+          "output": 12
+        },
+        {
+          "item": "116946",
+          "input": 1550,
+          "output": 12
+        },
+        {
+          "item": "118503",
+          "input": 1758,
+          "output": 11
+        },
+        {
+          "item": "117010",
+          "input": 3002,
+          "output": 12
+        },
+        {
+          "item": "116377",
+          "input": 4023,
+          "output": 11
+        },
+        {
+          "item": "118044",
+          "input": 4955,
+          "output": 11
+        },
+        {
+          "item": "117838",
+          "input": 5060,
+          "output": 12
+        },
+        {
+          "item": "116930",
+          "input": 5458,
+          "output": 11
+        },
+        {
+          "item": "118501",
+          "input": 5608,
+          "output": 11
+        },
+        {
+          "item": "118259",
+          "input": 6298,
+          "output": 11
+        },
+        {
+          "item": "114796",
+          "input": 7339,
+          "output": 10
+        },
+        {
+          "item": "116963",
+          "input": 7593,
+          "output": 10
+        },
+        {
+          "item": "118495",
+          "input": 7801,
+          "output": 12
+        },
+        {
+          "item": "118405",
+          "input": 8381,
+          "output": 11
+        },
+        {
+          "item": "117174",
+          "input": 9011,
+          "output": 10
+        }
+      ],
+      "input_vs_naive": 1.0
+    },
+    {
+      "strategy": "elided",
+      "calls": 16,
+      "input_tokens": 17472,
+      "output_tokens": 176,
+      "peak_prompt_tokens": 1794,
+      "quota_units": 18352.0,
+      "evidence_retained": true,
+      "turns": [
+        {
+          "item": "116550",
+          "input": 974,
+          "output": 9
+        },
+        {
+          "item": "116200",
+          "input": 419,
+          "output": 12
+        },
+        {
+          "item": "116946",
+          "input": 479,
+          "output": 12
+        },
+        {
+          "item": "118503",
+          "input": 466,
+          "output": 11
+        },
+        {
+          "item": "117010",
+          "input": 1565,
+          "output": 12
+        },
+        {
+          "item": "116377",
+          "input": 1406,
+          "output": 11
+        },
+        {
+          "item": "118044",
+          "input": 1378,
+          "output": 11
+        },
+        {
+          "item": "117838",
+          "input": 610,
+          "output": 12
+        },
+        {
+          "item": "116930",
+          "input": 961,
+          "output": 11
+        },
+        {
+          "item": "118501",
+          "input": 781,
+          "output": 11
+        },
+        {
+          "item": "118259",
+          "input": 1380,
+          "output": 11
+        },
+        {
+          "item": "114796",
+          "input": 1794,
+          "output": 10
+        },
+        {
+          "item": "116963",
+          "input": 1067,
+          "output": 10
+        },
+        {
+          "item": "118495",
+          "input": 1077,
+          "output": 12
+        },
+        {
+          "item": "118405",
+          "input": 1502,
+          "output": 11
+        },
+        {
+          "item": "117174",
+          "input": 1613,
+          "output": 10
+        }
+      ],
+      "input_vs_naive": 0.218
+    },
+    {
+      "strategy": "isolated",
+      "calls": 17,
+      "input_tokens": 10414,
+      "output_tokens": 367,
+      "peak_prompt_tokens": 1315,
+      "quota_units": 12249.0,
+      "evidence_retained": true,
+      "turns": [
+        {
+          "item": "116550",
+          "input": 974,
+          "output": 9
+        },
+        {
+          "item": "116200",
+          "input": 361,
+          "output": 12
+        },
+        {
+          "item": "116946",
+          "input": 358,
+          "output": 12
+        },
+        {
+          "item": "118503",
+          "input": 278,
+          "output": 11
+        },
+        {
+          "item": "117010",
+          "input": 1315,
+          "output": 12
+        },
+        {
+          "item": "116377",
+          "input": 1091,
+          "output": 11
+        },
+        {
+          "item": "118044",
+          "input": 1003,
+          "output": 11
+        },
+        {
+          "item": "117838",
+          "input": 176,
+          "output": 12
+        },
+        {
+          "item": "116930",
+          "input": 468,
+          "output": 11
+        },
+        {
+          "item": "118501",
+          "input": 221,
+          "output": 11
+        },
+        {
+          "item": "118259",
+          "input": 761,
+          "output": 11
+        },
+        {
+          "item": "114796",
+          "input": 1112,
+          "output": 10
+        },
+        {
+          "item": "116963",
+          "input": 326,
+          "output": 10
+        },
+        {
+          "item": "118495",
+          "input": 280,
+          "output": 12
+        },
+        {
+          "item": "118405",
+          "input": 650,
+          "output": 11
+        },
+        {
+          "item": "117174",
+          "input": 701,
+          "output": 10
+        },
+        {
+          "item": "summary",
+          "input": 339,
+          "output": 191
+        }
+      ],
+      "input_vs_naive": 0.13
+    }
+  ]
+}

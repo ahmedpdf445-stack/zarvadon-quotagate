@@ -1,0 +1,46 @@
+{
+  "experiment": "E3 projection",
+  "generated_at": "2026-12-19T11:34:16+00:00",
+  "tokenizer": "tiktoken:o200k_base",
+  "corpus": "bench/corpus/issues.json",
+  "corpus_issues": 16,
+  "note": "No model was called. Counts are measured on prompt strings built by quotagate/loop.py.",
+  "prices": {
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-12-19"
+  },
+  "assumption": "The same measured token counts priced at list rates. This is a projection, not an invoice: a subscription does not bill per token, and Claude token counts run higher than o200k counts. The ratio between strategies is the robust figure; the dollars are not.",
+  "rows": [
+    {
+      "strategy": "naive",
+      "model": "claude-sonnet-5.5",
+      "input_tokens": 80073,
+      "output_tokens": 176,
+      "usd": 0.161906
+    },
+    {
+      "strategy": "elided",
+      "model": "claude-sonnet-5.5",
+      "input_tokens": 17472,
+      "output_tokens": 176,
+      "usd": 0.036704
+    },
+    {
+      "strategy": "isolated",
+      "model": "claude-sonnet-5.5",
+      "input_tokens": 10414,
+      "output_tokens": 367,
+      "usd": 0.024498
+    },
+    {
+      "strategy": "isolated, haiku for extraction + sonnet for the summary",
+      "model": "claude-haiku-5.5 + claude-sonnet-5.5",
+      "input_tokens": 10414,
+      "output_tokens": 367,
+      "usd": 0.003684
+    }
+  ],
+  "naive_usd": 0.161906,
+  "isolated_usd": 0.024498,
+  "tiered_usd": 0.003684
+}

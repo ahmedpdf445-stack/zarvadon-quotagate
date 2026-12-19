@@ -1,0 +1,232 @@
+[
+ {
+  "number": 116550,
+  "title": "[BUG] Abnormally Fast Usage Limit Consumption on $200 Claude Subscriptions \u2013 Request for Investigation",
+  "created_at": "2026-12-12T02:02:34Z",
+  "state": "open",
+  "comments": 27,
+  "labels": [
+   "bug",
+   "platform:windows",
+   "platform:macos",
+   "area:cost"
+  ],
+  "author": "lljjss12-ai",
+  "body": "### Preflight Checklist\n\n- [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet\n- [x] This is a single bug report (please file separate reports for different bugs)\n- [x] I am using the latest version of Claude Code\n\n### What's Wrong?\n\n### Description\n\nI am currently paying for two separate $200/month Claude subscriptions, primarily for software development using Claude Code.\n\nRecently, I have become increasingly concerned about the unusually fast consumption of usage limits, particularly weekly limits.\n\nOther users have also reported similar experiences on GitHub and Reddit over the past few days. Some users report improvements, while others continue to experience unusually rapid usage consumption.\n\n### Expected Behavior\n\n- Usage limits should be consumed consistently under comparable workloads and model settings.\n- Usage displayed in Claude Code should accurately reflect actual usage.\n- Paid subscribers should receive consistent usage allowances according to their subscription plans.\n- Any significant changes to usage calculation or model-specific consumption rates should be clearly communicated.\n\n### Issues Requiring Investigation\n\nPlease investigate the following potential issues:\n\n1. Incorrect calculation of five-hour and weekly usage limits.\n2. Unexpected usage consumption during periods of minimal or no activity.\n3. Incorrect accounting of cached tokens, background tasks, failed requests, and subagent calls.\n4. Possible inconsistencies in usage accounting between accounts on the same subscription plan.\n5. Potential changes to model-specific usage consumption rates without sufficient notification.\n6. Whether the recent reports of improved usage consumption indicate that a server-side issue has been identified or resolved.\n\n### Requested Actions\n\n- Investigate recent usage accounting behavior on the server side.\n- Clarify whether any usage calculation errors or policy changes have occurred.\n- Provide an official explanation of the unusually rapid consumption reported by users.\n- Restore incorrectly deducted usage allowances if an accounting error is confirmed.\n- Improve transparency regarding usage consumption and remaining allowances.\n\nI understand that different models, context lengths, and workloads can result in different usage consumption.\n\nHowever, paying customers should be able to distinguish normal usage consumption from potential accounting errors.\n\nFor users who rely on Claude Code for daily software development, unpredictable usage limits significantly disrupt development schedules and productivity.\n\nPlease provide an official response regarding this issue.\n\nThank you.\n\n### What Should Happen?\n\nUsage limits should be calculated accurately and consistently based on actual usage.\n\nUnder comparable workloads, models, and settings, usage consumption should remain reasonably consistent across accounts with the same subscription plan.\n\nUsage limits should not be consumed unexpectedly during periods of inactivity.\n\nAnthropic should investigate potential server-side usage accounting errors, including cached tokens, failed requests, background tasks, and subagent calls.\n\nIf an accounting error is confirmed, incorrectly deducted usage allowances should be restored.\n\nAny changes to usage limits or model-specific consumption rates should be clearly communicated to paying subscribers.\n\nCustomers paying $200 per month deserve reliable, predictable, and transparent usage limits.\n\n### Error Messages/Logs\n\n```shell\n\n```\n\n### Steps to Reproduce\n\n1. Sign in to Claude Code using a $200/month subscription account.\n2. Check and record the current five-hour and weekly usage limits using the `/usage` command.\n3. Perform normal software development tasks using Claude Code.\n4. Check the remaining usage limits periodically during development.\n5. Compare the consumption rate with previous usage under similar workloads and model settings.\n6. Repeat the process using another account with the same $200/month subscription plan.\n7. Compare usage consumption between the two accounts and check for unexpected deductions during periods of inactivity.\n\nThe issue is intermittent and may be related to server-side usage accounting. A consistent reproduction procedure has not yet been established.\n\nPlease investigate the actual server-side usage records and quota calculations.\n\n### Claude Model\n\n_No response_\n\n### Is this a regression?\n\nI don't know\n\n### Last Working Version\n\n19.9903.1.0\n\n### Claude Code Version\n\n19.9903.1.0\n\n### Platform\n\nOther\n\n### Operating System\n\nWindows\n\n### Terminal/Shell\n\nPowerShell\n\n### Additional Information\n\nI use two separate $200/month Claude subscriptions on Windows and macOS. Please investigate whether the recent abnormal usage consumption is related to server-side quota accounting rather than a specific operating system or terminal environment."
+ },
+ {
+  "number": 116200,
+  "title": "[Bug] Usage limits reached much faster since Dec 10, 2026 with parallel agents and subagents",
+  "created_at": "2026-12-10T20:11:29Z",
+  "state": "open",
+  "comments": 18,
+  "labels": [
+   "bug",
+   "platform:macos",
+   "area:cost"
+  ],
+  "author": "juergenfuchsa1",
+  "body": "**Bug Description**\nHello,\n\nsince today, December 10, 2026, I have been reaching my usage limits much faster than ever before. Until yesterday, the same kind of workload ran without problems. Nothing in my way of working changed from one day to the next, so I assume the change is on your side.\n\nMy usage: I mainly use Claude Code for a software project, including background agents (several runs in parallel, each up to about two hours) and subagents for code review.\n\nMy questions:\n1. Did the usage limits or the way usage is counted for my plan change today or yesterday?\n2. Do parallel agents and subagents in Claude Code now count differently than before?\n3. Where can I see my current usage in detail, so I can compare today with previous days?\n4. If the limits were reduced, which plan or option gives me back the capacity I had until yesterday?\n\nPlease check my account for any anomalies in the usage measurement since today.\n\nThank you,\nJ\u00fcrgen Fuchs\n\n**Environment Info**\n- Platform: darwin\n- Terminal: iTerm.app\n- Version: 2.1.341\n- Feedback ID: 43fb8e80-4567-434e-8a41-9491997289d7\n"
+ },
+ {
+  "number": 116946,
+  "title": "[Bug] 5-Hour Limit Hit Immediately After Reset With Low Usage",
+  "created_at": "2026-12-14T00:01:14Z",
+  "state": "open",
+  "comments": 7,
+  "labels": [
+   "bug",
+   "platform:macos",
+   "area:cost"
+  ],
+  "author": "kjzj9xc5nh-gif",
+  "body": "**Bug Description**\nMy 5-hour limit reset at 3:50 PM PST on Sunday, December 13, 2026. At 3:56 PM, three open Claude Code sessions all said \"You've hit your 5-hour limit, resets 8:50pm.\" My local logs from 3:50 to 3:56 show about 8.6M cache-write tokens, 6.1M cache-read tokens and 42K output tokens, across Fable 5.2 and Opus 5.5. The previous window, 10:50 AM to 3:50 PM, handled about 16M cache-write, 398M cache-read and 2.5M output. One session resumed at 3:55 PM and restarted a batch of subagents, which is most of the new usage. Please check whether the limit was counted correctly, including whether usage from before the reset carried over, and restore the window if it was wrong.\n\n**Environment Info**\n- Platform: darwin\n- Terminal: Apple_Terminal\n- Version: 2.1.346\n- Feedback ID: cbad36c6-943e-4a8d-82a1-e33b93f55dfc\n"
+ },
+ {
+  "number": 118503,
+  "title": "[Bug] Weekly all-models usage limit not reset after 12/17 reset time",
+  "created_at": "2026-12-18T15:16:06Z",
+  "state": "open",
+  "comments": 5,
+  "labels": [
+   "bug",
+   "platform:macos",
+   "area:cost"
+  ],
+  "author": "mtbowles775-collab",
+  "body": "**Bug Description**\nMy weekly all-models limit did not reset on Thursday 12/17 at 11am ET. Fable shows 4% and all-models shows 96%, same reset time. It was near 90% before the reset. Please reset the all-models counter. Support chat will not escalate.\n\n**Environment Info**\n- Platform: darwin\n- Terminal: Apple_Terminal\n- Version: 2.1.346\n- Feedback ID: 344785c4-955f-4dd7-8f53-3b47c0a3866f\n\n<img width=\"658\" height=\"464\" alt=\"image-1797606939391\" src=\"https://github.com/user-attachments/assets/91e5be2f-6642-407a-8918-e87a892417c6\" />"
+ },
+ {
+  "number": 117010,
+  "title": "[BUG] Usage limits reached about 3x faster since 2.1.346: more cache writes per call, subagents only on the 5-minute cache, a doubled full-context cache write",
+  "created_at": "2026-12-14T07:55:16Z",
+  "state": "open",
+  "comments": 4,
+  "labels": [
+   "bug",
+   "platform:windows",
+   "area:cost",
+   "area:agents"
+  ],
+  "author": "PixelSnack",
+  "body": "### Summary\r\nSince upgrading to Claude Code 2.1.346 on 13 December 2026, my plan's allowance has been used far faster than before for the same kind of work: my estimate is about three times as fast. In the 21 hours after the upgrade the 5-hour limit was hit three times and then the weekly limit for the model, which stopped seven running subagents 23 minutes after a 5-hour limit had lifted. I had to buy extra usage credits three times.\r\n\r\n### Environment\r\n- Claude Code 2.1.346. According to my session logs its first call was on 13 Dec 2026 at 11:18 UTC (12:18 local time, CET). The version before it on this machine was 2.1.337 (last used 11 Dec).\r\n- Windows 10, terminal sessions, model claude-fable-5-2 (1M context) for the main session and for all subagents.\r\n- Two sessions since the upgrade, both in the same project:\r\n  0503c1b2 (13 Dec 11:18 to 21:51 UTC) and 9298febe (full ids on request) (13 Dec 21:51 UTC to 14 Dec 07:41 UTC).\r\n\r\n### Measured from the session log files\r\n(usage fields of the assistant messages; each API call counted once by message id; synthetic messages left out)\r\n\r\nEverything since the upgrade, both sessions, main and subagents together: 1,366 calls\r\n- cache read: 445.9 million tokens\r\n- cache write: 16.8 million tokens\r\n- output: 2.78 million tokens\r\n- uncached input: about 2,850 tokens\r\n\r\nPer session:\r\n- 0503c1b2: 798 calls (373 by subagents); cache read 269.4M; cache write 10.36M; output 1.73M\r\n- 9298febe: 568 calls (443 by subagents); cache read 176.4M; cache write 6.42M; output 1.05M\r\n\r\nCompared with earlier versions on the same machine and project (main session only, per call):\r\n- 2.1.329 (20 Nov):    188 calls; cache read 530k per call; cache write  6.6k per call; all cache writes in the 1-hour cache\r\n- 2.1.330 (6 Dec):     156 calls; cache read 337k per call; cache write  8.3k per call; all in the 1-hour cache\r\n- 2.1.337 (6 to 11 Dec): 173 calls; cache read 303k per call; cache write  7.4k per call; 70 to 100 % in the 1-hour cache\r\n- 2.1.346 (13 to 14 Dec): 550 calls; cache read 490k per call; cache write 13.7k per call; 69 % in the 1-hour cache\r\nSubagents, per call:\r\n- 2.1.337:  54 calls; cache read 139k; cache write  8.3k; 0 % in the 1-hour cache\r\n- 2.1.346: 816 calls; cache read 216k; cache write 11.3k; 0 % in the 1-hour cache\r\n\r\n### What the logs show and do not show\r\n- They do NOT show three times more tokens per call than before. Cache reads per call are in the same range as on earlier versions (the contexts were large in all of them).\r\n- They DO show that cache WRITES per main-session call are about 1.8 times those of the three previous versions (13.7k against 6.6k to 8.3k), and that the main session's share of 1-hour cache writes fell from 100 % (2.1.329, 2.1.330) to 69 %.\r\n- Subagents write only to the 5-minute cache (0 % in the 1-hour cache, on 2.1.337 as well as 2.1.346). My subagents often wait longer than five minutes (a shared render queue, long tool runs), so their context is written again at full price each time. Since the upgrade they made 816 calls and wrote 9.26 million tokens to the cache.\r\n- One doubled full-context cache write: in session 9298febe on 14 Dec at 02:23:06 UTC a call wrote 493,639 tokens to the cache, and the next call 13 seconds later (02:23:19 UTC) wrote 494,911 tokens again. The first followed four idle hours and is expected; the second is not. It is the only such pair I found in my logs.\r\n- I cannot see how these token counts become plan usage. If the counts are normal for this workload, then the question is whether the accounting of plan usage changed with or around 2.1.346 (for example how 1M-context calls, cache reads or subagent calls are weighted).\r\n\r\n### What i would like\r\n- A check of whether 2.1.346 changed prompt caching (cache lifetime for the main session and for subagents, cache breakpoints, a second full cache write on resuming after a pause) or the way usage is counted against the 5-hour and weekly limits.\r\n- If something was counted wrongly: the usage of 13 and 14 December restored. The weekly limit for the model is now used up until 19 December.\r\n- A way to see the remaining weekly allowance per model from inside Claude Code, so that a long agent run can be planned against it."
+ },
+ {
+  "number": 116377,
+  "title": "[BUG] Unexplained 100% five-hour usage limit despite zero recorded local token consumption",
+  "created_at": "2026-12-11T11:10:05Z",
+  "state": "open",
+  "comments": 3,
+  "labels": [
+   "bug",
+   "platform:windows",
+   "area:cost"
+  ],
+  "author": "Tamas0128",
+  "body": "### Preflight Checklist\n\n- [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet\n- [x] This is a single bug report (please file separate reports for different bugs)\n- [x] I am using the latest version of Claude Code\n\n### What's Wrong?\n\n**Environment**\n\n- Subscription: Claude Pro\n- \n- Platform: Windows\n- \n- Products: Claude Desktop, Claude Code, Cowork\n- \n- Date: December 11, 2026\n\n**Actual behavior**\n\nFive-hour usage: 100%\n\nWeekly usage: 57%\n\nWeekly usage attributed to Claude Code: approximately 99%\n\nLocal built-in Stats for the last seven days: 0 tokens\n\nInvestigation performed\n\nInspected local JSONL project transcripts.\n\nInspected Claude Desktop application logs.\n\nInspected Cowork VM logs.\n\nInspected scheduled task logs.\n\nInspected available remote and archived session metadata.\n\nFound no evidence of model inference during the affected period on the inspected computer.\n\nI acknowledge that local statistics exclude other devices and cloud sessions.\n\n**Support response**\n\nAnthropic's automated support confirmed that the Claude Code attribution is based on weekly usage, not the affected five-hour window.\n\nSupport was unable to provide an investigation, detailed usage records, human escalation or a trackable support ticket.\n\nExpected behavior\n\nUsage limits should accurately reflect actual model consumption. Unexpected consumption should be traceable and independently verifiable.\n\nRequested investigation\n\nVerify server-side usage accounting for the affected window.\n\nInvestigate potential untracked background consumption.\n\nProvide actionable diagnostic tools for subscription users.\n\nInvestigate whether this issue is related to #105621, #93807 or #112477.\n\n\n\n### What Should Happen?\n\nFive-hour usage: 100%\n\nWeekly usage: 57%\n\nWeekly usage attributed to Claude Code: approximately 99%\n\nLocal built-in Stats for the last seven days: 0 tokens\n\n### Error Messages/Logs\n\n```shell\nYou\u2019ve reached your 5-hour limit. It resets at 1:20 PM.\n```\n\n### Steps to Reproduce\n\n1. Sign in to a Claude Pro account on Windows using Claude Desktop, with access to Claude Code and Cowork.\n2. Open Settings \u2192 Usage and check the current five-hour and weekly usage limits.\n3. Observe that the five-hour usage limit unexpectedly reaches 100% without any known corresponding model activity during the affected window.\n4. Check Claude Code's active and archived sessions. No corresponding recent activity was found in the sessions inspected.\n5. Check Cowork and scheduled tasks for background execution. No running sessions or recorded local scheduled task executions were found.\n6. Open Claude Code's built-in Stats view and select \"Last 7 days\".\n7. Observe that the inspected computer reports:\n   - Total tokens: 0\n   - Sessions: 1\n   - Active days: 1/7\n8. Inspect the local Claude Code JSONL transcripts and Claude Desktop diagnostic logs. No model inference or token consumption was found during the affected period.\n9. Return to Settings \u2192 Usage and observe that the account still reports:\n   - Current five-hour limit: 100%\n   - Weekly usage: 57%\n   - Claude Code weekly usage: 57%\n\n**Additional context:**\n\nThe account is used on multiple Windows computers, with the other computer primarily used for Claude Chat. Local statistics exclude cloud sessions and other devices.\n\nThe exact trigger is unknown, and the issue has not yet been reproduced on demand. The steps above describe how to verify the observed discrepancy.\n\nNo specific source code, project file, or prompt is required to observe the reported behavior.\n\n### Claude Model\n\nSonnet (default)\n\n### Is this a regression?\n\nYes, this worked in a previous version\n\n### Last Working Version\n\n_No response_\n\n### Claude Code Version\n\n2.1.332 (Claude Code)\n\n### Platform\n\nAnthropic API\n\n### Operating System\n\nWindows\n\n### Terminal/Shell\n\nPowerShell\n\n### Additional Information\n\nAdditional diagnostic evidence\n\nI have now also checked Claude Code's built-in /usage command, as recommended by Anthropic support.\n\nThe results show:\n\nFive-hour limit: 100%\n\nWeekly limit: 57%\n\nCurrent session cost: $0.00\n\nLast 24 hours: \"No local activity in this window.\"\n\nBoth /stats and /usage therefore confirm the absence of recorded local token consumption on the inspected computer.\n\nI understand that these diagnostics exclude other devices and cloud sessions. However, the source of the unexpected account-level consumption remains unidentified.\n\nScreenshot attached.\n\n<img width=\"704\" height=\"492\" alt=\"bug\" src=\"https://github.com/user-attachments/assets/50a9597c-54be-403d-a554-7665944c1b6c\" />"
+ },
+ {
+  "number": 118044,
+  "title": "5 hour usage limit consumed while the machine is idle (overnight), reproduced on two separate accounts",
+  "created_at": "2026-12-17T02:22:56Z",
+  "state": "open",
+  "comments": 2,
+  "labels": [
+   "bug",
+   "platform:macos",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "tudoqueeuprecisarproclaudeclau-cpu",
+  "body": "Summary\nMy 5 hour usage limit is being consumed while I am not using Claude at all. This has happened repeatedly, including overnight while I was asleep, and it kept happening after I moved to a brand new account. I cannot find any local activity that explains it.\n\n### Environment\n* Plan: Pro (extra usage / usage credits disabled)\n* Client: Claude Code in the Claude desktop app, macOS (Darwin 25.6.0)\n* Claude Code version: [paste the output of `claude --version`]\n* Usage breakdown shown by the account this week: Claude Code 87%, Chat 13%\n\n### What I observed\n1. On several different days my 5 hour limit ran out between roughly 3 AM and 8 AM. During that time I was asleep (I sleep about 10 hours) and the computer was not being used. There was no way for me to be generating that usage.\n2. Because of this I had to abandon my first account and create a new one. The same behavior came back on the new account.\n3. Most recent case, 16 December 2026 (UTC-3):\n   * The usage panel reported the 5 hour window as started at about 19:10 and resetting at 00:10 (03:10 UTC).\n   * My first message in that window was sent after several hours of not touching Claude, and the meter already showed 30% used (it later read 32% with only a few short messages sent).\n   * Weekly limit showed 19% used. Weekly period started on 15 December.\n\n### What I checked locally to rule out my own usage\n* No Claude Code session had any activity after about 14:40 local time (17:41 UTC) on 16 December. I listed all sessions and read their last activity timestamps. The 19:10 window start does not line up with any of them.\n* Several sessions were still open as idle processes, but none was running or generating output.\n* No scheduled tasks exist on the machine, and I have no cloud sessions or routines.\n* I did not use the account on any other device or app during that period.\n* Remote control was not active on any session.\n* Context of a fresh session on this account is about 90k tokens, mostly fixed overhead (MCP tool definitions about 26k, system prompt and tools about 25k, skills about 10k). This is large but it only counts when I actually send a message, so it does not explain consumption while I am away.\n\n### Support response\nI contacted support through the help center. The AI agent told me that there is no per request usage log available to users or to support, that usage cannot be restored or compensated, and that I should report this through /feedback and GitHub. So I am reporting it here.\n\n### Why this matters\nWithout any per request or per surface timeline I cannot tell whether this is a counting error, a background process I cannot see, or another client using the account. Users who study or work on a fixed schedule lose their whole 5 hour budget without having done anything, and have no way to prove it or recover it.\n\n### Expected behavior\nUsage should only increase when I send a request. If it increases while I am idle, I need a way to see where the requests came from.\n\n### Requests\n1. Please investigate whether idle time or a stale or resumed session can be billed against the 5 hour window.\n2. Please expose a usage timeline (time, surface, model, approximate tokens) in the usage page so users can self diagnose.\n3. If other users see the same overnight drain, please link related reports here.\n\n### Screenshots\n\n<img width=\"359\" height=\"124\" alt=\"Captura de Tela 2026-12-16 a\u0300s 23 20 29\" src=\"https://github.com/user-attachments/assets/41e5b067-3b3f-4345-9002-690b6403750c\" />\n\nI am happy to provide more data, and I am keeping a log of the meter values while the machine is idle to add here\n\n**Environment**\n- Filed from: Claude Code in the Claude desktop app\n- Feedback ID: `f7a7c51b-bb23-4f83-89a2-233d939a9f0a`"
+ },
+ {
+  "number": 117838,
+  "title": "What exactly is wrong with the usage bars, 5hour limit is spend immediately. He\u2026",
+  "created_at": "2026-12-16T11:18:16Z",
+  "state": "open",
+  "comments": 0,
+  "labels": [
+   "bug",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "fsaritome",
+  "body": "**What happened**\nWhat exactly is wrong with the usage bars, 5hour limit is spend immediately. Hey please fix this, it must be a bug. thx\n\n**Environment**\n- Filed from: Claude Code in the Claude desktop app\n- Feedback ID: `fd8b49aa-e08e-47dd-9245-ba6fbecc7b38`"
+ },
+ {
+  "number": 116930,
+  "title": "Unapproved multi-agent workflow + auto-continue after usage limit consumed ~45% of weekly allowance",
+  "created_at": "2026-12-13T21:47:46Z",
+  "state": "open",
+  "comments": 0,
+  "labels": [
+   "bug",
+   "area:cost",
+   "area:agents",
+   "area:desktop"
+  ],
+  "author": "noco-studio",
+  "body": "Environment: Claude Code desktop app (Code tab), Team plan, Opus 5.5, 13 Dec 2026.\n\nWhat happened\n- I asked the agent to revise a video project and send me a 720p preview to review. The preview had already been rendered.\n- \"Ultracode\" mode was active in the session. The model decided on its own to launch a workflow of 6 agents running in parallel to keep fixing scenes. It did not state the expected usage, did not ask for approval, and set no budget or time cap.\n- The workflow used up the 5-hour limit within minutes. Auto-continue then resumed it after each reset while I was away. It ran three times: 11:17\u201311:29, 16:13\u201316:41 and 21:11\u201321:24 UTC. Each time, fresh agents started the same unfinished task again. It never finished, and it left source files half-edited.\n- My weekly usage went from 3% to 49%, and nothing usable was delivered. The session transcripts show 20 sub-agent runs, 1,735 model calls, ~4.2M output tokens and ~297M cache-read tokens. In the session, the model acknowledged that it should have stated the cost and asked first.\n- Support confirmed that the usage cannot be restored or compensated, so the loss is permanent.\n\nExpected behavior\n1. A multi-agent run or workflow requires explicit user approval of its estimated usage before it starts, including in ultracode mode.\n2. A run that hits a usage limit does not resume automatically by default. Auto-continue is opt-in and notifies the user before resuming.\n3. Workflows have a default budget or time cap and show a visible usage warning while they run.\n"
+ },
+ {
+  "number": 118501,
+  "title": "OMG, why is my weekly usage limit suddenly showing as 100% used? Is this a bug?",
+  "created_at": "2026-12-18T15:08:52Z",
+  "state": "open",
+  "comments": 3,
+  "labels": [
+   "bug",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "simon-sgn",
+  "body": "**What happened**\nOMG, why is my weekly usage limit suddenly showing as 100% used? Is this a bug?\n\nEarlier this afternoon, it was only around 70% used, and I haven't used Claude at all since then. But all of a sudden, it's showing that my entire weekly limit has been used up.\n\nCould you please look into this as soon as possible? Something doesn't seem right.\n\n**Environment**\n- Filed from: Claude Code in the Claude desktop app\n- Feedback ID: `0fe85dd8-e43e-4b29-a025-c249c580e885`"
+ },
+ {
+  "number": 118259,
+  "title": "Pro plan: 5-hour limit hit in 13 minutes with ~12% worth of usage",
+  "created_at": "2026-12-17T18:59:45Z",
+  "state": "open",
+  "comments": 0,
+  "labels": [
+   "bug",
+   "platform:windows",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "Seleis36",
+  "body": "## Summary\n\nOn the **Pro** plan, my 5-hour limit went from a fresh window to 100% in about 13 minutes. The usage in that window was below what Claude Code's own `/usage` report shows as **12%** for a comparable session later the same day.\n\nSupport (Fin) says it cannot audit a past window and will not escalate to a human, so I am reporting it here. I lost the rest of the afternoon to this.\n\n## Timeline (2026-12-17, Europe/Paris)\n\n- **14:28**: first request of the window, from Claude Code in the Desktop app. The window's reset time was 19:20, so it started at 14:20 (rounded down).\n- **14:41:33**: `You've hit your 5-hour limit \u00b7 resets 7:20pm (Europe/Paris)`.\n\n## Usage inside that window\n\nTotals from the two Claude Code session transcripts that were active (assistant messages, deduplicated by message id):\n\n| | Requests | Cache read | Cache write | Output |\n|---|---|---|---|---|\n| Window 14:28 to 14:41 | 35 (Opus 5.5) | 4.91M | 313k | 26.6k |\n\nThe only other use was 4 short Sonnet `claude -p` calls with web search on another machine.\n\nI also checked the other places this account could be used, and none was active at that time:\n- claude.ai chats and Cowork;\n- cloud sessions on claude.ai/code;\n- scheduled tasks;\n- the background automations on my machines (their logs show no Claude calls).\n\n## Comparison point (same account, same evening, same weekday peak slot)\n\nA fresh window opened at 19:37 by a single Claude Code session. Its `/usage` report:\n\n```\nPlan limits:\n- session-0: 12% (resets 2026-12-17T23:30:00+00:00)\nSession:\n- Opus 5.5: 6.5K in / 40.7K out / 11.6M cache read / 219.1K cache write\n- Haiku 5.5: 13.8K in / 2.6K out\n- Cost: $4.93\n```\n\nIts transcript totals (9.9M cache read, 209k cache write, 40k output) match that report. Compared with this session, the 14:28 window had:\n- 0.49x the cache reads;\n- 1.5x the cache writes;\n- 0.66x the output.\n\nBy any reasonable weighting, that window should have been at about **8\u201312%**, not 100%.\n\n## Environment\n\n- Claude Code 2.1.346\n- Claude Desktop 19.28495.1 (MSIX), Windows 11\n- Plan: Pro, usage credits off\n\n## Ask\n\nCould someone check the accounting for this window, and restore the lost usage if it was miscounted? I already sent a `/feedback` report.\n"
+ },
+ {
+  "number": 114796,
+  "title": "[BUG] Fable 5.2 exhausts Max 5-hour limit in 17 minutes with 11 failed subagents and $81.86 API-equivalent usage",
+  "created_at": "2026-12-07T09:41:20Z",
+  "state": "open",
+  "comments": 5,
+  "labels": [
+   "bug",
+   "platform:windows",
+   "area:cost",
+   "area:agents"
+  ],
+  "author": "MatsBrony",
+  "body": "### Preflight Checklist\n\n- [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet\n- [x] This is a single bug report (please file separate reports for different bugs)\n- [x] I am using the latest version of Claude Code\n\n### What's Wrong?\n\nI am experiencing significantly increased usage consumption on my Claude Max subscription over the past two weeks, despite using Claude for similar workloads.\n\nOn December 7, 2026, a single prompt exhausted my entire five-hour usage allowance within 17 minutes.\n\nClaude automatically launched two multi-agent workflows containing 11 subagents. All 11 terminated with errors. Despite this, Claude continued reporting that background processes were running.\n\nNo completed result was delivered.\n\nSession statistics:\n\n- Model: Fable 5.2 (98%), Haiku (2%)\n- Subscription: Claude Max\n- Active session duration: 17 minutes\n- Total API duration: 3 hours and 23 minutes\n- Estimated API cost: $81.86\n- Web searches: 97\n- Output tokens: approximately 100,200\n- Cache read tokens: approximately 4.2 million\n- Cache write tokens: approximately 207,800\n- Cache hit rate: 95%\n- General-purpose subagent usage: 67%\n- Context utilization: 260,700 / 400,000 tokens\n\nUsage allowance consumed:\n\n- Five-hour limit: 100%\n- Weekly limit (all models): 15%\n- Weekly Fable limit: 28%\n\nI understand that parallel agents consume additional resources and that failed operations still count toward usage. However, the amount of resources consumed without delivering a completed result appears excessive.\n\nPlease investigate this as a potential agent orchestration, token efficiency, or usage accounting regression.\n\nA diagnostic report including the session transcript has already been submitted through /feedback.\n\nFeedback ID: 1873f5ac-004d-49d8-8001-ce411b53986e\n\n### What Should Happen?\n\nClaude Code should efficiently manage multi-agent workflows, correctly detect failed subagents, avoid unnecessary or redundant operations, and prevent excessive resource consumption.\n\nFailed workflows should be accurately reported to the user rather than being described as still running.\n\nA single complex prompt should not trigger uncontrolled resource consumption without producing meaningful results.\n\nUsage accounting should accurately reflect the resources consumed.\n\n### Error Messages/Logs\n\n```shell\nWorkflow execution results displayed in the Claude Code interface:\n\n- understand-vkr-and-kp: 5 agents completed with errors.\n- research-pinn-and-probe: 6 agents completed with errors.\n\nDespite these failure messages, Claude continued reporting that both background workflows were running.\n\nNo detailed stack traces or individual subagent error messages were visible in the interface.\n\nThe full session transcript was submitted privately to Anthropic through /feedback.\n\nFeedback ID: 1873f5ac-004d-49d8-8001-ce411b53986e\n```\n\n### Steps to Reproduce\n\n1. Open a Claude Code session using a Claude Max subscription.\n2. Select Fable 5.2.\n3. Submit a complex task involving the analysis of local academic documents, source code, and scientific literature.\n4. Allow Claude to organize the task and launch parallel agent workflows.\n5. Observe the failed subagent executions.\n6. Run /usage and /context to inspect resource consumption.\n\nObserved on December 7, 2026. The exact reproducibility and underlying cause have not yet been established.\n\n### Claude Model\n\nOther\n\n### Is this a regression?\n\nI don't know\n\n### Last Working Version\n\n_No response_\n\n### Claude Code Version\n\n18.35363.2 (Claude Code)\n\n### Platform\n\nAnthropic API\n\n### Operating System\n\nWindows\n\n### Terminal/Shell\n\nOther\n\n### Additional Information\n\n### Additional context\n\n- Subscription: Claude Max\n- Primary model: Fable 5.2\n- Incident date: December 7, 2026\n- Feedback ID: 1873f5ac-004d-49d8-8001-ce411b53986e\n\nAnthropic's automated support confirmed the recorded usage figures but was unable to verify or rule out unexpected retries, caching failures, incorrect usage accounting, or other technical anomalies.\n\nA detailed diagnostic report, including the session transcript, has already been submitted privately through /feedback.\n\nThe issue is particularly concerning because Anthropic has announced improvements to Max usage limits, while my personal experience over the past two weeks has been the opposite.\n\nI would appreciate an investigation into whether this behavior is caused by an agent orchestration regression, excessive token consumption, or incorrect usage accounting.\n\n### Related issue\n\n- #113318 \u2014 Similar concerns regarding usage accounting, but different reproduction conditions.\n\n### Screenshots\n\nAttached below are screenshots showing the session usage statistics, context utilization, and failed multi-agent workflows."
+ },
+ {
+  "number": 116963,
+  "title": "Issue: Weekly limit rising during Duet-only use, despite a message saying usage\u2026",
+  "created_at": "2026-12-14T03:21:14Z",
+  "state": "open",
+  "comments": 2,
+  "labels": [
+   "bug",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "Paresh2401",
+  "body": "**What happened**\nIssue: Weekly limit rising during Duet-only use, despite a message saying usage is covered by promotional credits\nProduct: Claude Duet (Pro plan)\nWhat I saw: A message in Duet's usage section said the usage is covered by promotional credits and doesn't count toward my 5-hour or weekly limit.\u2060\nWhat happened: I only used Duet.\u2060 I didn't send any messages in Claude Code or the Claude app.\u2060 Even so, my limits kept climbing:\nWeekly limit (all models): 91% \u2192 93% \u2192 95%\n5-hour limit: 72% \u2192 82% \u2192 100%\nExpected behavior: Usage covered by promotional credits should not count toward my 5-hour or weekly limit.\u2060\nRequest: Please review whether Duet usage is being counted against my plan limits despite the promotional credit message, and review my limit and credit usage.\u2060\n\n**Environment**\n- Filed from: Claude Code in the Claude desktop app\n- Feedback ID: `76035dd4-e380-433e-9ef2-63eb4c1fa831`"
+ },
+ {
+  "number": 118495,
+  "title": "[Feature Request] Auto-fallback to fallbackModel when per-model usage limit is reached",
+  "created_at": "2026-12-18T14:32:52Z",
+  "state": "open",
+  "comments": 1,
+  "labels": [
+   "enhancement",
+   "platform:macos",
+   "area:model"
+  ],
+  "author": "noneofyourbusinessbaby",
+  "body": "**Description**\nRequest: switch models automatically when a usage limit is reached. When I run out of Fable (or hit any limit that applies to one model family), Claude Code stops and I have to switch with /model myself. fallbackModel / --fallback-model only kicks in on overload or unavailability, and the docs say rate-limit errors don't trigger it. Please add an option, for example fallbackOnUsageLimit: true in the settings or a toggle in /config, that moves on to the next model in fallbackModel when the current model's limit is hit, shows a notice, and switches back once the limit resets.\n\n**Environment Info**\n- Platform: darwin\n- Terminal: vscode\n- Version: 2.1.348\n- Feedback ID: 5a131aeb-a35f-44a8-8b1a-092d503c73da\n"
+ },
+ {
+  "number": 118405,
+  "title": "Allow paid resets for 5-hour/weekly usage limits instead of hard blocking",
+  "created_at": "2026-12-18T09:17:04Z",
+  "state": "open",
+  "comments": 1,
+  "labels": [
+   "enhancement",
+   "area:cost"
+  ],
+  "author": "surendra10125",
+  "body": "### Preflight Checklist\n\n- [x] I have searched [existing requests](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20label%3Aenhancement) and this feature hasn't been requested yet\n- [x] This is a single feature request (not multiple features)\n\n### Problem Statement\n\nCurrently Claude Code enforces two hard usage caps: a 5-hour limit and a\nweekly limit. Once either is hit, the user is simply blocked until the window\nrolls over \u2014 there's no way to keep working sooner even if the user is\nwilling to pay for it. This caps usage-driven revenue and frustrates users\nmid-task who would rather pay to continue than wait.\n\n### Proposed Solution\n\nIntroduce a paid \"reset\" mechanism layered on top of the existing limits,\nroughly as follows:\n\n1. 5-hour limit: when hit, offer the user an immediate paid reset option\n   (instead of only waiting out the window). Resetting restarts a fresh\n   5-hour usage allowance right away.\n\n2. Weekly limit: a week is composed of up to 5 such 5-hour-limit cycles.\n   If a user resets their 5-hour limit repeatedly within a week to the\n   point the weekly limit is hit, offer a paid weekly-limit reset,\n   restarting a fresh weekly allowance mid-week.\n\n3. Monthly/subscription limit: a month is composed of ~4 weekly cycles.\n   If a user burns through weekly resets such that they exhaust what would\n   normally be 4 weeks of usage inside 2 weeks, treat that as the\n   subscription's usage being fully consumed early \u2014 prompt the user that\n   their current subscription term's usage is exhausted and they need to\n   renew/pay again to continue, rather than silently blocking them until\n   the calendar month rolls over.\n\nNet effect: heavy users who want to keep working can pay to unlock usage\nsooner, converting what is today a hard stop into a monetizable upgrade\npath. A power user who would normally spread a month's usage over 4 weeks\ncould instead pay to compress that into 2 weeks, effectively increasing\nbilled usage per user without changing the underlying limit philosophy.\n\n### Alternative Solutions\n\n_No response_\n\n### Priority\n\nCritical - Blocking my work\n\n### Feature Category\n\nCLI commands and flags\n\n### Use Case Example\n\n_No response_\n\n### Additional Context\n\nBusiness rationale: this converts a pure rate-limit wall into a revenue\nlever \u2014 users blocked by a 5-hour or weekly cap today have no option but to\nwait; letting them pay for an immediate reset should increase paid usage\nand subscription revenue instead of losing engagement to a hard stop."
+ },
+ {
+  "number": 117174,
+  "title": "[BUG] One-time credit from a weekly limit reset stops being used after the regular weekly reset, contradicting the Usage page",
+  "created_at": "2026-12-14T17:59:58Z",
+  "state": "open",
+  "comments": 0,
+  "labels": [
+   "bug",
+   "platform:macos",
+   "area:cost",
+   "area:desktop"
+  ],
+  "author": "KaiKai810",
+  "body": "### What's Wrong?\nI'm on the Ultra plan. On Fri Dec 11 at about 06:00 (GMT+8) I used a weekly \"Reset for free\" limit reset. Settings > Usage then showed a one-time credit row (labelled \"\u5c08\u6848\u984d\u5ea6\" in the zh-TW UI) with this description (translated from the zh-TW UI): \"One-time credit, applied before your usage limits. After the credit expires or is used up, usage is deducted from your regular usage.\" Expiry shown: Dec 16, 03:03 (GMT+8).\n\nThe credit was consumed up to 29% before my regular weekly reset (Mon Dec 14, 04:59 GMT+8). Since that regular reset, all of my usage (about 95% Claude Code, per support's records on Dec 14) has been charged to the new weekly limit (now above 24%), while the credit has stayed at exactly 29%. It has neither expired nor been used up.\n\n### What Should Happen?\nPer the Usage page text, usage should be drawn from the one-time credit first, until it expires or runs out, and only then from the weekly limit. If a credit from a limit reset is intentionally frozen once the regular weekly reset happens, the Usage page and the help article \"What is a limit reset?\" should say so. Neither does.\n\n### Steps to Reproduce\n1. Use a weekly limit reset a few days before your regular weekly reset day.\n2. See the one-time credit row on Settings > Usage being consumed.\n3. Wait for the regular weekly reset.\n4. Keep using Claude Code. The weekly limit goes up; the one-time credit no longer moves, although it has not expired.\n\n### Impact\n71% of the credit granted by the reset will expire unused, and the usage that should have gone to it was charged to my weekly limit instead.\n\n### Support\nI contacted support twice (conversation ID 215477296788782). Fin said it has no data on how this credit is deducted after a weekly reset, so it cannot tell whether the page text or the system behavior is wrong. It also said it cannot hand the case to a human team and that there is no way to log a formal complaint. So there is currently no channel that can verify this.\n\n### Request\nPlease confirm whether this is a bug or an inaccurate description. If it is a bug, please correct the usage charged to my weekly limit since Dec 14 04:59 (GMT+8), or restore the unused credit, or give the limit reset back.\n\n### Environment\n- Claude Code 2.1.345 in the Claude desktop app (Code tab), macOS 27.2.1\n- Plan: Ultra\n- Is this a regression? Unknown\n- Related but different issues: #116729, #116239, #115741\n- Screenshots of the Usage page available on request.\n"
+ }
+]
