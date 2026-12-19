@@ -93,12 +93,17 @@ python3 -m quotagate demo                  # the walkthrough, including the refu
 
 Install `tiktoken` for real BPE counts; without it the harness falls back to a characters/4 estimate whose name says so in every result file.
 
+## Watch it
+
+`demo/quotagate-demo.mp4` - 21 seconds, the real stdout of `python3 -m quotagate demo`, including the refusal. Rendered from the captured output (`demo/demo_output.txt`) because the machine that built it has no display; nothing in it is edited.
+
 ## Layout
 
 ```
 quotagate/     the library: ledger, windows, weights, policy, verifiers, gate, loop, bench, cli
 bench/         corpus (16 real issues), labels, results
 docs/          TECHNICAL.md, CASE-STUDY.md, EVIDENCE.md
+demo/          the recorded walkthrough and the script that renders it
 tests/         46 tests, standard library unittest
 ```
 
